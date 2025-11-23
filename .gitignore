@@ -34,3 +34,6 @@ tests/_support/_generated
 
 # uploads dir
 /web/uploads
+
+# environment
+.env

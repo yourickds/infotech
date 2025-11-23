@@ -5,6 +5,8 @@ namespace app\controllers;
 use app\models\Authors;
 use app\models\Books;
 use app\models\BooksAuthors;
+use app\models\Subscribers;
+use app\services\sms\SmsPilot;
 use yii\data\ActiveDataProvider;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -100,6 +102,16 @@ class BooksAuthorsController extends Controller
 
         if ($this->request->isPost) {
             if ($model->load($this->request->post()) && $model->save()) {
+                // У автора новая книга отправляем смс кто подписался на данного автора
+                $subscribers = Subscribers::find()->where(['author_id' => $model->author_id])->all();
+                $sms = new SmsPilot();
+                $text = 'Уведомляем у автора '
+                    . $model->author->name
+                    . ' появилась новая книга "'
+                    . $model->book->name . '"';
+                foreach ($subscribers as $subscriber) {
+                    $sms->send($subscriber->phone, $text);
+                }
                 return $this->redirect(['books/view', 'id' => $model->book_id]);
             }
         } else {
