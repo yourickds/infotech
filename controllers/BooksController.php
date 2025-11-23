@@ -9,6 +9,7 @@ use yii\data\ActiveDataProvider;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\web\UploadedFile;
 
 /**
  * BooksController implements the CRUD actions for Books model.
@@ -118,6 +119,14 @@ class BooksController extends Controller
 
         if ($this->request->isPost) {
             if ($model->load($this->request->post()) && $model->save()) {
+                if ($model->imageFile = UploadedFile::getInstance($model, 'imageFile')) {
+                    $filename = $model->upload();
+                    if ($filename !== false) {
+                        $model->imageFile = null;
+                        $model->photo = $filename;
+                        $model->save();
+                    }
+                }
                 return $this->redirect(['view', 'id' => $model->id]);
             }
         } else {
@@ -141,6 +150,21 @@ class BooksController extends Controller
         $model = $this->findModel($id);
 
         if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+            if ($model->imageFile = UploadedFile::getInstance($model, 'imageFile')) {
+                $filename = $model->upload();
+                if ($filename !== false) {
+                    // Удаляем старое фото если есть
+                    if (!empty($model->photo)) {
+                        $file = \Yii::getAlias('@webroot/uploads/books/' . $model->photo);
+                        if (file_exists($file)) {
+                            unlink($file);
+                        }
+                    }
+                    $model->imageFile = null;
+                    $model->photo = $filename;
+                    $model->save();
+                }
+            }
             return $this->redirect(['view', 'id' => $model->id]);
         }
 
@@ -158,7 +182,16 @@ class BooksController extends Controller
      */
     public function actionDelete($id)
     {
-        $this->findModel($id)->delete();
+        $model = $this->findModel($id);
+        // Проверяем есть ли файл и удаляем
+        if (!empty($model->photo)) {
+            $file = \Yii::getAlias('@webroot/uploads/books/' . $model->photo);
+            if (file_exists($file)) {
+                unlink($file);
+            }
+        }
+
+        $model->delete();
 
         return $this->redirect(['index']);
     }

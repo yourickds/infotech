@@ -3,6 +3,8 @@
 namespace app\models;
 
 use Yii;
+use yii\helpers\FileHelper;
+use yii\web\UploadedFile;
 
 /**
  * This is the model class for table "books".
@@ -13,10 +15,14 @@ use Yii;
  * @property string $description
  * @property string $isbn
  * @property string $photo
+ * @property UploadedFile $imageFile
  */
 class Books extends \yii\db\ActiveRecord
 {
-
+    /**
+     * @var UploadedFile
+     */
+    public $imageFile;
 
     /**
      * {@inheritdoc}
@@ -38,6 +44,7 @@ class Books extends \yii\db\ActiveRecord
             [['isbn'], 'match', 'pattern' => '/^\d{10,13}$/'],
             [['isbn'], 'unique'],
             [['name', 'isbn', 'photo'], 'string', 'max' => 255],
+            [['imageFile'], 'file', 'skipOnEmpty' => true, 'extensions' => 'png, jpg'],
         ];
     }
 
@@ -54,6 +61,22 @@ class Books extends \yii\db\ActiveRecord
             'isbn' => 'Isbn',
             'photo' => 'Photo',
         ];
+    }
+
+    public function upload()
+    {
+        if ($this->validate()) {
+            // Проверяем есть ли папка
+            $books_dir = Yii::getAlias('@webroot/uploads/books/');
+            if (!is_dir($books_dir)) {
+                FileHelper::createDirectory($books_dir, 0775, true);
+            }
+            $filename = Yii::$app->security->generateRandomString() . '.' . $this->imageFile->extension;
+            $this->imageFile->saveAs('uploads/books/' . $filename);
+            return $filename;
+        } else {
+            return false;
+        }
     }
 
 }

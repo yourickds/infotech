@@ -15,7 +15,10 @@ use Yii;
  */
 class BooksAuthors extends \yii\db\ActiveRecord
 {
-    public int $book_count;
+    /**
+     * @property int $book_count Временное поле для агрегации
+     */
+    public int $book_count; // dynamic field for aggregation
 
     /**
      * {@inheritdoc}
