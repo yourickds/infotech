@@ -1,9 +1,11 @@
 <?php
 
+use app\models\Authors;
 use yii\helpers\Html;
 
 /** @var yii\web\View $this */
 /** @var app\models\Subscribers $model */
+/** @var Array<Authors> $authors */
 
 $this->title = 'Create Subscribers';
 $this->params['breadcrumbs'][] = ['label' => 'Subscribers', 'url' => ['index']];
@@ -15,6 +17,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <?= $this->render('_form', [
         'model' => $model,
+        'authors' => $authors,
     ]) ?>
 
 </div>

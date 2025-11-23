@@ -29,8 +29,18 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= DetailView::widget([
         'model' => $model,
         'attributes' => [
-            'author_id',
-            'book_id',
+            [
+                'attribute' => 'author_id',
+                'value' => function($model){
+                    return $model->author->name;
+                }
+            ],
+            [
+                'attribute' => 'book_id',
+                'value' => function($model){
+                    return $model->book->name;
+                }
+            ],
         ],
     ]) ?>
 

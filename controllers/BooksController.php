@@ -2,7 +2,9 @@
 
 namespace app\controllers;
 
+use app\models\Authors;
 use app\models\Books;
+use app\models\BooksAuthors;
 use yii\data\ActiveDataProvider;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -65,8 +67,28 @@ class BooksController extends Controller
      */
     public function actionView($id)
     {
+        $authorsIds = BooksAuthors::find()->select(['author_id'])->where(['book_id' => $id])->column();
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => Authors::find()->where(['id' => $authorsIds]),
+            /*
+            'pagination' => [
+                'pageSize' => 50
+            ],
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC,
+                ]
+            ],
+            */
+        ]);
+
         return $this->render('view', [
             'model' => $this->findModel($id),
+            'dataProvider' => $dataProvider,
+            'modelBooksAuthors' => new BooksAuthors(),
+            'authors' => Authors::find()->select(['name', 'id'])->indexBy('id')
+                ->where(['not in', 'id', $authorsIds])->column(),
         ]);
     }
 

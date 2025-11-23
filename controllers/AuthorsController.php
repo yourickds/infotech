@@ -3,6 +3,7 @@
 namespace app\controllers;
 
 use app\models\Authors;
+use app\models\Subscribers;
 use yii\data\ActiveDataProvider;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -67,6 +68,7 @@ class AuthorsController extends Controller
     {
         return $this->render('view', [
             'model' => $this->findModel($id),
+            'modelSubscribers' => new Subscribers()
         ]);
     }
 

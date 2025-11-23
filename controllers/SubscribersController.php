@@ -2,6 +2,7 @@
 
 namespace app\controllers;
 
+use app\models\Authors;
 use app\models\Subscribers;
 use yii\data\ActiveDataProvider;
 use yii\web\Controller;
@@ -81,7 +82,7 @@ class SubscribersController extends Controller
 
         if ($this->request->isPost) {
             if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
+                return $this->redirect(['authors/view', 'id' => $model->id]);
             }
         } else {
             $model->loadDefaultValues();
@@ -89,6 +90,7 @@ class SubscribersController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+            'authors' => Authors::find()->select(['name', 'id'])->indexBy('id')->column(),
         ]);
     }
 
@@ -109,6 +111,7 @@ class SubscribersController extends Controller
 
         return $this->render('update', [
             'model' => $model,
+            'authors' => Authors::find()->select(['name', 'id'])->indexBy('id')->column(),
         ]);
     }
 

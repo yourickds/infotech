@@ -2,6 +2,8 @@
 
 namespace app\controllers;
 
+use app\models\Authors;
+use app\models\Books;
 use app\models\BooksAuthors;
 use yii\data\ActiveDataProvider;
 use yii\web\Controller;
@@ -83,7 +85,7 @@ class BooksAuthorsController extends Controller
 
         if ($this->request->isPost) {
             if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'author_id' => $model->author_id, 'book_id' => $model->book_id]);
+                return $this->redirect(['books/view', 'id' => $model->book_id]);
             }
         } else {
             $model->loadDefaultValues();
@@ -91,6 +93,8 @@ class BooksAuthorsController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+            'authors' => Authors::find()->select(['name', 'id'])->indexBy('id')->column(),
+            'books' => Books::find()->select(['name', 'id'])->indexBy('id')->column(),
         ]);
     }
 
@@ -112,6 +116,8 @@ class BooksAuthorsController extends Controller
 
         return $this->render('update', [
             'model' => $model,
+            'authors' => Authors::find()->select(['name', 'id'])->indexBy('id')->column(),
+            'books' => Books::find()->select(['name', 'id'])->indexBy('id')->column(),
         ]);
     }
 

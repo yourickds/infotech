@@ -26,8 +26,18 @@ $this->params['breadcrumbs'][] = $this->title;
         'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
 
-            'author_id',
-            'book_id',
+            [
+                'attribute' => 'author_id',
+                'value' => function($model){
+                    return $model->author->name;
+                }
+            ],
+            [
+                'attribute' => 'book_id',
+                'value' => function($model){
+                    return $model->book->name;
+                }
+            ],
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, BooksAuthors $model, $key, $index, $column) {

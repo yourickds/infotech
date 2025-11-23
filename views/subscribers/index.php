@@ -28,7 +28,12 @@ $this->params['breadcrumbs'][] = $this->title;
 
             'id',
             'phone',
-            'author_id',
+            [
+                'attribute' => 'author_id',
+                'value' => function ($model) {
+                    return $model->author->name;
+                }
+            ],
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, Subscribers $model, $key, $index, $column) {
