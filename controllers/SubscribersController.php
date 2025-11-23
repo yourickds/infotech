@@ -5,6 +5,7 @@ namespace app\controllers;
 use app\models\Authors;
 use app\models\Subscribers;
 use yii\data\ActiveDataProvider;
+use yii\filters\AccessControl;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -28,6 +29,21 @@ class SubscribersController extends Controller
                         'delete' => ['POST'],
                     ],
                 ],
+                'access' => [
+                    'class' => AccessControl::class,
+                    'rules' => [
+                        [
+                            'allow' => true,
+                            'roles' => ['@'],
+                            'actions' => ['index', 'view', 'update', 'delete'],
+                        ],
+                        [
+                            'allow' => true,
+                            'roles' => ['?'],
+                            'actions' => ['create'],
+                        ]
+                    ]
+                ]
             ]
         );
     }

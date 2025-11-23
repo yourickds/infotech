@@ -28,6 +28,21 @@ class AuthorsController extends Controller
                         'delete' => ['POST'],
                     ],
                 ],
+                'access' => [
+                    'class' => \yii\filters\AccessControl::class,
+                    'rules' => [
+                        [
+                            'allow'   => true,
+                            'actions' => ['index', 'view'],
+                            'roles'   => ['?'],
+                        ],
+                        [
+                            'allow'   => true,
+                            'actions' => ['index', 'view', 'create', 'update', 'delete'],
+                            'roles'   => ['@'],
+                        ]
+                    ],
+                ]
             ]
         );
     }
