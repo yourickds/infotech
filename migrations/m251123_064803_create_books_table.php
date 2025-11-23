@@ -18,8 +18,8 @@ class m251123_064803_create_books_table extends Migration
             'name' => $this->string()->notNull(),
             'year' => $this->integer()->notNull(),
             'description' => $this->text()->notNull(),
-            'isbn' => $this->string()->notNull(),
-            'photo' => $this->string()->notNull(),
+            'isbn' => $this->string()->notNull()->unique(),
+            'photo' => $this->string(),
         ]);
     }
 

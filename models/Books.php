@@ -32,9 +32,11 @@ class Books extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['name', 'year', 'description', 'isbn', 'photo'], 'required'],
+            [['name', 'year', 'description', 'isbn'], 'required'],
             [['year'], 'integer'],
             [['description'], 'string'],
+            [['isbn'], 'match', 'pattern' => '/^\d{10,13}$/'],
+            [['isbn'], 'unique'],
             [['name', 'isbn', 'photo'], 'string', 'max' => 255],
         ];
     }

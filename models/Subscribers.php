@@ -34,6 +34,7 @@ class Subscribers extends \yii\db\ActiveRecord
             [['phone', 'author_id'], 'required'],
             [['author_id'], 'integer'],
             [['phone'], 'string', 'max' => 255],
+            [['phone'], 'match', 'pattern' => '/^7\d{10}$/'],
             [['author_id'], 'exist', 'skipOnError' => true, 'targetClass' => Authors::class, 'targetAttribute' => ['author_id' => 'id']],
         ];
     }
