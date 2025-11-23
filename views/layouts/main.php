@@ -43,6 +43,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
             ['label' => 'Authors', 'url' => ['/authors/index']],
             ['label' => 'Books and Authors', 'url' => ['/books-authors/index']],
             ['label' => 'Subscribers', 'url' => ['/subscribers/index']],
+            ['label' => 'Report', 'url' => ['/report/index']],
             Yii::$app->user->isGuest
                 ? ['label' => 'Login', 'url' => ['/site/login']]
                 : '<li class="nav-item">'

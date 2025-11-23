@@ -15,7 +15,7 @@ use Yii;
  */
 class BooksAuthors extends \yii\db\ActiveRecord
 {
-
+    public int $book_count;
 
     /**
      * {@inheritdoc}
